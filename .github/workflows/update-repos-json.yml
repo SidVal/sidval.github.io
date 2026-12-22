@@ -14,10 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
@@ -36,5 +36,6 @@ jobs:
             echo "No changes to commit."
             exit 0
           fi
+          git pull --rebase --autostash origin master
           git commit -m "Update repos.json from GitHub API"
           git push
